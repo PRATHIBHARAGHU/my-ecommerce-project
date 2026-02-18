@@ -1,0 +1,78 @@
+
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .detail{
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+        font-family: 'Montserrat', sans-serif;
+        display: flex;
+        gap: 40px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    .prod{
+        text-align: center;
+       font-family: 'Montserrat';
+       font-size: 2.5rem;
+        color: #333;
+        margin-bottom: 10px;
+    }
+    .image{
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        object-fit: contain;
+    }
+    .Info{
+        text-align: justify;
+        flex: 1; 
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .price{
+        text-align: center;
+        font-size: 1.8rem;
+        color: #27ae60;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+    .desc{
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        font-size: 1.1rem;
+    }
+    .btn{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #007bff;
+        color: white;
+        text-align: center;
+        padding: 15px 30px;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 8px;
+        transition: 0.3s;
+        width: fit-content;
+    }
+    .btn:hover{
+        background-color: #0056b3;
+        transform: scale(1.05);
+    }
+
+</style>
+<div class="detail">
+    <div class="Info">
+    <h2 class="prod" >{{ product.name }}</h2>
+    <img class="image" src="{{ product.image.url }}" alt="{{ product.name }}">
+    <p class="desc">{{ product.description }}</p>
+    <p class="price" >price : ${{ product.price }}</p>
+    <a class="btn" href="{% url 'add_to_cart' product.id %}">ADD TO CART</a>
+    </div>
+</div>
+{% endblock %}

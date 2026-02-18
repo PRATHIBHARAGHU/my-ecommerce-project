@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<center>
+    <h1>CART</h1>
+</center>
+{% if cart_items %} 
+    {% for item in cart_items %}
+        <h3>{{item.product.name}}</h3>
+        <p>Price :{{item.product}}</p>
+        <p>Quantity:{{item.quantity}}</p>
+        <p>Total:{{item.total}}</p>
+        <a href="{% url 'increase' item.product.id %}">+</a>
+        <a href="{% url 'decrease' item.product.id %}">-</a>
+        <a href="{% url 'remove' item.product.id %}">Remove</a>
+    {% endfor %}
+    <h2>Total: ${{final_amount}}</h2>
+{% else %}
+        <p>Cart is empty!</p>
+
+{% endif %}
+<a href="{%url 'order_success' %}">PLACE ORDER</a>
+{% endblock %}
